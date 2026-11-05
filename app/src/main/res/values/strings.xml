@@ -3,4 +3,9 @@
     <string name="uvodni_text">Vítejte v Meteo deníku. Zatím nemáte žádný zápis.</string>
     <string name="text_po_kliknuti">Zápis uložen. Díky za pozorování!</string>
     <string name="akce_zmen_text">Zapsat pozorování</string>
+    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
+    <string name="otevri_detail">Otevřít detail města</string>
+    <string name="mesto_nezname">Neznámé město</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Teplota není k dispozici</string>
 </resources>
