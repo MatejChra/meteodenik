@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="title_activity_detail_mesta">City detail</string>
+
+    <!-- city list -->
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+    <string name="teplota_format">%1$.1f °C</string>
+
+    <!-- city detail -->
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="detail_souhrn">It is %2$.1f °C in %1$s right now</string>
+    <string name="teplota_chybi">Temperature is not available</string>
+
+    <!-- location card -->
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">From your approximate location (accurate to a few kilometres) we can tell which city you are in and file your new observation under it, so you do not have to look it up in the list. We never store your exact location or movement history.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location is allowed</string>
+    <string name="poloha_souradnice">You are at %1$.4f, %2$.4f</string>
+    <string name="poloha_neznama">The phone does not know your last location yet. Try again in a moment.</string>
+    <string name="poloha_bez_opravneni">The system will not ask again. Everything else works without location, you just pick the city yourself. You can allow location in Settings.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+</resources>
