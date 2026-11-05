@@ -1,11 +1,29 @@
 <resources>
-    <string name="app_name">MeteoDenik</string>
-    <string name="uvodni_text">Vítejte v Meteo deníku. Zatím nemáte žádný zápis.</string>
-    <string name="text_po_kliknuti">Zápis uložen. Díky za pozorování!</string>
-    <string name="akce_zmen_text">Zapsat pozorování</string>
-    <string name="title_activity_detail_mesta">DetailMestaActivity</string>
-    <string name="otevri_detail">Otevřít detail města</string>
-    <string name="mesto_nezname">Neznámé město</string>
+    <string name="app_name">MeteoDeník</string>
+    <string name="title_activity_detail_mesta">Detail města</string>
+
+    <!-- seznam měst -->
+    <string name="seznam_titulek_pocet">Moje města — %1$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d záznam</item>
+        <item quantity="few">%1$d záznamy</item>
+        <item quantity="many">%1$d záznamu</item>
+        <item quantity="other">%1$d záznamů</item>
+    </plurals>
     <string name="teplota_format">%1$.1f °C</string>
+
+    <!-- detail města -->
+    <string name="mesto_nezname">Neznámé město</string>
+    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
     <string name="teplota_chybi">Teplota není k dispozici</string>
+
+    <!-- karta s polohou -->
+    <string name="poloha_zjistit">Zjistit moji polohu</string>
+    <string name="poloha_vysvetleni">Z přibližné polohy (na kilometry přesně) poznáme, ve kterém městě jste, a nové pozorování vám rovnou zapíšeme k němu. Nemusíte ho hledat v seznamu. Přesnou polohu ani historii pohybu neukládáme.</string>
+    <string name="poloha_pokracovat">Pokračovat</string>
+    <string name="poloha_povolena">Poloha je povolena</string>
+    <string name="poloha_souradnice">Jste na %1$.4f, %2$.4f</string>
+    <string name="poloha_neznama">Telefon zatím nezná vaši poslední polohu. Zkuste to za chvíli znovu.</string>
+    <string name="poloha_bez_opravneni">Systém se už nezeptá. Všechno ostatní funguje i bez polohy, město si jen vyberete ručně. Polohu můžete povolit v Nastavení.</string>
+    <string name="otevrit_nastaveni">Otevřít nastavení</string>
 </resources>
