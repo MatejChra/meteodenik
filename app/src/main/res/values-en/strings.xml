@@ -10,10 +10,13 @@
     <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Temperature not known yet</string>
     <string name="mesto_avatar_popis">City badge</string>
-    <plurals name="pocet_zaznamu">
-        <item quantity="one">%1$d record</item>
-        <item quantity="other">%1$d records</item>
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d city</item>
+        <item quantity="other">%1$d cities</item>
     </plurals>
+    <string name="mesto_duplikat">This city is already in your list.</string>
+    <string name="mesto_smazat">Delete</string>
+    <string name="mesto_smazat_popis">Delete city %1$s</string>
 
     <!-- city detail -->
     <string name="mesto_nezname">Unknown city</string>
