@@ -31,4 +31,8 @@
     <string name="poloha_neznama">Telefon zatím nezná vaši poslední polohu. Zkuste to za chvíli znovu.</string>
     <string name="poloha_bez_opravneni">Systém se už nezeptá. Všechno ostatní funguje i bez polohy, město si jen vyberete ručně. Polohu můžete povolit v Nastavení.</string>
     <string name="otevrit_nastaveni">Otevřít nastavení</string>
+
+    <!-- vizitka (cvičení 7.1) -->
+    <string name="vizitka_avatar_popis">Profilový obrázek: %1$s</string>
+    <string name="vizitka_email_popis">E-mail: %1$s</string>
 </resources>
