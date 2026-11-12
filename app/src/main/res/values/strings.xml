@@ -10,12 +10,16 @@
     <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
     <string name="mesto_avatar_popis">Značka města</string>
-    <plurals name="pocet_zaznamu">
-        <item quantity="one">%1$d záznam</item>
-        <item quantity="few">%1$d záznamy</item>
-        <item quantity="many">%1$d záznamu</item>
-        <item quantity="other">%1$d záznamů</item>
+    <plurals name="mesta_pocet">
+        <item quantity="one">%1$d město</item>
+        <item quantity="few">%1$d města</item>
+        <item quantity="many">%1$d města</item>
+        <item quantity="other">%1$d měst</item>
     </plurals>
+    <string name="mesto_duplikat">Toto město už v seznamu máte.</string>
+    <string name="mesto_smazat">Smazat</string>
+    <string name="mesto_smazat_popis">Smazat město %1$s</string>
+    <string name="mesto_poznamka_teplota">Teplotu doplníme v lekci 11</string>
 
     <!-- detail města -->
     <string name="mesto_nezname">Neznámé město</string>
