@@ -3,12 +3,17 @@
     <string name="title_activity_detail_mesta">City detail</string>
 
     <!-- city list -->
-    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <string name="mesta_titulek">My cities</string>
+    <string name="mesta_prazdno">No cities yet. Add the first one.</string>
+    <string name="mesto_pole_label">City name</string>
+    <string name="mesto_pridat">Add</string>
+    <string name="mesto_teplota">%1$.1f °C</string>
+    <string name="mesto_teplota_neznama">Temperature not known yet</string>
+    <string name="mesto_avatar_popis">City badge</string>
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>
         <item quantity="other">%1$d records</item>
     </plurals>
-    <string name="teplota_format">%1$.1f °C</string>
 
     <!-- city detail -->
     <string name="mesto_nezname">Unknown city</string>
