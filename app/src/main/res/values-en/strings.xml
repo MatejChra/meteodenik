@@ -17,6 +17,7 @@
     <string name="mesto_duplikat">This city is already in your list.</string>
     <string name="mesto_smazat">Delete</string>
     <string name="mesto_smazat_popis">Delete city %1$s</string>
+    <string name="mesto_poznamka_teplota">Temperature will be added in lesson 11</string>
 
     <!-- city detail -->
     <string name="mesto_nezname">Unknown city</string>

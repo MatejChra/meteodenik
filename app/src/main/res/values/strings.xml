@@ -19,6 +19,7 @@
     <string name="mesto_duplikat">Toto město už v seznamu máte.</string>
     <string name="mesto_smazat">Smazat</string>
     <string name="mesto_smazat_popis">Smazat město %1$s</string>
+    <string name="mesto_poznamka_teplota">Teplotu doplníme v lekci 11</string>
 
     <!-- detail města -->
     <string name="mesto_nezname">Neznámé město</string>
