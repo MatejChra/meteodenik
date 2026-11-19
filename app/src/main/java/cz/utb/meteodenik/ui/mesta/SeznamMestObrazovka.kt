@@ -249,7 +249,8 @@ private fun SeznamMestObsah(
     modifier: Modifier = Modifier,
     polohaKarta: @Composable () -> Unit = {}   // stavová karta z lekce 06 – v náhledu prázdná
 ) {
-    // Rozepsaný text patří jednomu poli, ne obrazovce: rememberSaveable v UI, ne ViewModel.
+    // Proč ne ve ViewModelu: rozepsaný text zajímá jen tohle pole (ne data aplikace), a rememberSaveable
+    // ho přitom uloží do Bundlu, takže přežije otočení i smrt procesu.
     var rozepsanyNazev by rememberSaveable { mutableStateOf("") }
     var jeDuplikat by rememberSaveable { mutableStateOf(false) }
 
