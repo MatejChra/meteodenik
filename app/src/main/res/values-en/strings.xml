@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Weather Diary</string>
-    <string name="title_activity_detail_mesta">City detail</string>
 
     <!-- city list -->
     <string name="mesta_titulek">My cities</string>
@@ -20,9 +19,9 @@
     <string name="mesto_poznamka_teplota">Temperature will be added in lesson 11</string>
 
     <!-- city detail -->
+    <string name="zpet">Back</string>
+    <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Unknown city</string>
-    <string name="detail_souhrn">It is %2$.1f °C in %1$s right now</string>
-    <string name="teplota_chybi">Temperature is not available</string>
 
     <!-- location card -->
     <string name="poloha_zjistit">Find my location</string>
