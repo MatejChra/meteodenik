@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">MeteoDeník</string>
-    <string name="title_activity_detail_mesta">Detail města</string>
 
     <!-- seznam měst -->
     <string name="mesta_titulek">Moje města</string>
@@ -22,9 +21,8 @@
     <string name="mesto_poznamka_teplota">Teplotu doplníme v lekci 11</string>
 
     <!-- detail města -->
+    <string name="zpet">Zpět</string>
     <string name="mesto_nezname">Neznámé město</string>
-    <string name="detail_souhrn">%1$s má právě %2$.1f °C</string>
-    <string name="teplota_chybi">Teplota není k dispozici</string>
 
     <!-- karta s polohou -->
     <string name="poloha_zjistit">Zjistit moji polohu</string>
