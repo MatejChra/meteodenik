@@ -20,6 +20,7 @@
 
     <!-- city detail -->
     <string name="zpet">Back</string>
+    <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Unknown city</string>
 
     <!-- location card -->
