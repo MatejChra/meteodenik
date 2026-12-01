@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.ui.popis
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
 @Composable
@@ -72,9 +73,18 @@ fun MestoKarta(
                     overflow = TextOverflow.Ellipsis
                 )
                 // Formát čísla je ve strings.xml (desetinná čárka podle jazyka), ne "%.1f".format().
+                // „-3,7 °C · polojasno“ – popis stavu je ze strings.xml (cvičení 11.1).
+                val pocasi = radek.pocasi
                 Text(
-                    text = radek.pocasi?.let { stringResource(R.string.mesto_teplota, it.teplotaC) }
-                        ?: stringResource(R.string.mesto_teplota_neznama),
+                    text = if (pocasi != null) {
+                        stringResource(
+                            R.string.mesto_pocasi,
+                            pocasi.teplotaC,
+                            stringResource(pocasi.stav.popis())
+                        )
+                    } else {
+                        stringResource(R.string.mesto_teplota_neznama)
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

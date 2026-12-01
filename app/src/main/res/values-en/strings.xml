@@ -6,7 +6,6 @@
     <string name="mesta_prazdno">No cities yet. Add the first one.</string>
     <string name="mesto_pole_label">City name</string>
     <string name="mesto_pridat">Add</string>
-    <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Temperature not known yet</string>
     <string name="mesto_avatar_popis">City badge</string>
     <plurals name="mesta_pocet">
@@ -32,6 +31,22 @@
     <string name="zpet">Back</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Unknown city</string>
+
+    <!-- weather description and detail (exercise 11.1) -->
+    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="pocasi_jasno">clear sky</string>
+    <string name="pocasi_polojasno">partly cloudy</string>
+    <string name="pocasi_zatazeno">overcast</string>
+    <string name="pocasi_mlha">fog</string>
+    <string name="pocasi_mrholeni">drizzle</string>
+    <string name="pocasi_dest">rain</string>
+    <string name="pocasi_snezeni">snow</string>
+    <string name="pocasi_prehanky">showers</string>
+    <string name="pocasi_bourka">thunderstorm</string>
+    <string name="pocasi_neznamy">unknown conditions</string>
+    <string name="detail_vlhkost">Humidity: %1$d %%</string>
+    <string name="detail_vitr">Wind: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Measured: %1$s</string>
 
     <!-- location card -->
     <string name="poloha_zjistit">Find my location</string>

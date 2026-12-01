@@ -6,7 +6,6 @@
     <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
     <string name="mesto_pole_label">Název města</string>
     <string name="mesto_pridat">Přidat</string>
-    <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
     <string name="mesto_avatar_popis">Značka města</string>
     <plurals name="mesta_pocet">
@@ -34,6 +33,22 @@
     <string name="zpet">Zpět</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Neznámé město</string>
+
+    <!-- popis počasí a detail (cvičení 11.1) -->
+    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="pocasi_jasno">jasno</string>
+    <string name="pocasi_polojasno">polojasno</string>
+    <string name="pocasi_zatazeno">zataženo</string>
+    <string name="pocasi_mlha">mlha</string>
+    <string name="pocasi_mrholeni">mrholení</string>
+    <string name="pocasi_dest">déšť</string>
+    <string name="pocasi_snezeni">sněžení</string>
+    <string name="pocasi_prehanky">přeháňky</string>
+    <string name="pocasi_bourka">bouřka</string>
+    <string name="pocasi_neznamy">neznámý stav</string>
+    <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
+    <string name="detail_vitr">Vítr: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Měřeno: %1$s</string>
 
     <!-- karta s polohou -->
     <string name="poloha_zjistit">Zjistit moji polohu</string>
