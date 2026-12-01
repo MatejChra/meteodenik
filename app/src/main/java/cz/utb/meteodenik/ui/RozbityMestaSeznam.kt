@@ -28,9 +28,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
-import cz.utb.meteodenik.model.Mesto
 
 // Cvičení 7.6 – opravená verze. Popis chyb A–D je v docs/lekce-07-debug.md.
+// Vlastní malá třída: Mesto má od lekce 11 souřadnice, které tohle cvičení nepotřebuje.
+private data class PolozkaMesta(val id: Int, val nazev: String)
+
 @Composable
 fun RozbityMestaSeznam(modifier: Modifier = Modifier) {
 
@@ -40,7 +42,7 @@ fun RozbityMestaSeznam(modifier: Modifier = Modifier) {
     var mesta by remember {
         mutableStateOf(
             listOf("Zlín", "Brno", "Ostrava", "Olomouc")
-                .mapIndexed { i, nazev -> Mesto(id = i + 1, nazev = nazev, teplotaC = null) }
+                .mapIndexed { i, nazev -> PolozkaMesta(id = i + 1, nazev = nazev) }
         )
     }
 
@@ -56,10 +58,9 @@ fun RozbityMestaSeznam(modifier: Modifier = Modifier) {
 
         Button(onClick = {
             if (novyNazev.isNotBlank()) {
-                mesta = mesta + Mesto(
+                mesta = mesta + PolozkaMesta(
                     id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
-                    nazev = novyNazev.trim(),
-                    teplotaC = null
+                    nazev = novyNazev.trim()
                 )
                 novyNazev = ""
             }

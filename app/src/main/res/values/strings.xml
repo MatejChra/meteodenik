@@ -6,7 +6,6 @@
     <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
     <string name="mesto_pole_label">Název města</string>
     <string name="mesto_pridat">Přidat</string>
-    <string name="mesto_teplota">%1$.1f °C</string>
     <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
     <string name="mesto_avatar_popis">Značka města</string>
     <plurals name="mesta_pocet">
@@ -15,15 +14,41 @@
         <item quantity="many">%1$d města</item>
         <item quantity="other">%1$d měst</item>
     </plurals>
-    <string name="mesto_duplikat">Toto město už v seznamu máte.</string>
     <string name="mesto_smazat">Smazat</string>
     <string name="mesto_smazat_popis">Smazat město %1$s</string>
     <string name="mesto_poznamka_teplota">Teplotu doplníme v lekci 11</string>
+
+    <!-- síť a chyby (lekce 11) -->
+    <string name="chyba_bez_pripojeni">Nejste připojeni k internetu. Zkontrolujte Wi-Fi nebo mobilní data.</string>
+    <string name="chyba_server_neodpovida">Server neodpovídá. Zkuste to prosím za chvíli.</string>
+    <string name="chyba_prilis_mnoho_dotazu">Dosáhli jste limitu dotazů. Zkuste to za minutu.</string>
+    <string name="chyba_pozadavku">Data se nepovedlo načíst. Zkuste město odebrat a přidat znovu.</string>
+    <string name="chyba_serveru">Na straně poskytovatele dat je porucha. Zkuste to později.</string>
+    <string name="chyba_neplatna_odpoved">Server poslal neočekávanou odpověď. Pokud jste na veřejné Wi-Fi, přihlaste se do ní.</string>
+    <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
+    <string name="akce_zkusit_znovu">Zkusit znovu</string>
+    <string name="akce_obnovit">Obnovit</string>
 
     <!-- detail města -->
     <string name="zpet">Zpět</string>
     <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Neznámé město</string>
+
+    <!-- popis počasí a detail (cvičení 11.1) -->
+    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="pocasi_jasno">jasno</string>
+    <string name="pocasi_polojasno">polojasno</string>
+    <string name="pocasi_zatazeno">zataženo</string>
+    <string name="pocasi_mlha">mlha</string>
+    <string name="pocasi_mrholeni">mrholení</string>
+    <string name="pocasi_dest">déšť</string>
+    <string name="pocasi_snezeni">sněžení</string>
+    <string name="pocasi_prehanky">přeháňky</string>
+    <string name="pocasi_bourka">bouřka</string>
+    <string name="pocasi_neznamy">neznámý stav</string>
+    <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
+    <string name="detail_vitr">Vítr: %1$.1f km/h</string>
+    <string name="detail_cas_mereni">Měřeno: %1$s</string>
 
     <!-- karta s polohou -->
     <string name="poloha_zjistit">Zjistit moji polohu</string>
