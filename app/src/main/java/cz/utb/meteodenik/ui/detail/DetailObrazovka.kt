@@ -19,9 +19,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.DuvodSelhani
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
+import cz.utb.meteodenik.ui.mesta.ChybovyRadek
 import cz.utb.meteodenik.ui.popis
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -35,14 +37,19 @@ fun DetailObrazovka(
     viewModel: DetailViewModel = viewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
-    DetailObsah(stav = stav, onZpet = onZpet)
+    DetailObsah(
+        stav = stav,
+        onZpet = onZpet,
+        onZkusitZnovu = { viewModel.nactiPocasi(vynutit = true) }
+    )
 }
 
 @Composable
 private fun DetailObsah(
     stav: DetailUiState,
     onZpet: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onZkusitZnovu: () -> Unit = {}
 ) {
     val mesto = stav.mesto
 
@@ -58,6 +65,14 @@ private fun DetailObsah(
                     style = MaterialTheme.typography.headlineMedium
                 )
                 if (mesto != null) {
+                    val duvod = stav.chyba
+                    if (duvod != null) {
+                        ChybovyRadek(
+                            duvod = duvod,
+                            onZkusitZnovu = onZkusitZnovu,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
                     PocasiBlok(pocasi = stav.pocasi)
                 }
                 Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
@@ -138,6 +153,20 @@ private fun DetailObsahNacitaniPreview() {
             stav = DetailUiState(
                 mesto = Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
                 nacitaSe = true
+            ),
+            onZpet = {}
+        )
+    }
+}
+
+@Preview(name = "Detail — chyba", showBackground = true)
+@Composable
+private fun DetailObsahChybaPreview() {
+    MeteoDenikTheme {
+        DetailObsah(
+            stav = DetailUiState(
+                mesto = Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
+                chyba = DuvodSelhani.SERVER_NEODPOVIDA
             ),
             onZpet = {}
         )

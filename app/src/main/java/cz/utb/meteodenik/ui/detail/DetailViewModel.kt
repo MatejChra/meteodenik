@@ -42,12 +42,13 @@ class DetailViewModel(
         nactiPocasi()
     }
 
-    private fun nactiPocasi() {
+    /** vynutit = true u tlačítka Zkusit znovu – gesto uživatele obejde cache. */
+    fun nactiPocasi(vynutit: Boolean = false) {
         val mesto = _uiState.value.mesto ?: return      // neznámé město -> není se na co ptát
         viewModelScope.launch {
             _uiState.update { it.copy(nacitaSe = true, chyba = null) }
             try {
-                when (val vysledek = repository.aktualniPocasi(mesto)) {
+                when (val vysledek = repository.aktualniPocasi(mesto, vynutit)) {
                     is VysledekSite.Uspech -> _uiState.update { it.copy(pocasi = vysledek.data) }
                     is VysledekSite.Selhani -> _uiState.update { it.copy(chyba = vysledek.duvod) }
                 }
