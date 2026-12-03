@@ -27,4 +27,11 @@ V tomhle cvičení jsem doplnil to, co chybělo:
 
 (Na prvním snímku je vlevo panel stylusu z Gboardu v emulátoru, s aplikací nesouvisí.)
 
-Screenshot z Database Inspectoru v Android Studiu je potřeba udělat ručně.
+## Database Inspector
+
+Aplikaci jsem spustil z Android Studia a otevřel App Inspection → Database Inspector → `meteo.db`.
+V tabulce `mesta` jsou města přidaná přes formulář, v `zaznamy` měření ze sítě.
+
+![Tabulka mesta](lekce-12-database-inspector.png)
+
+![Tabulka zaznamy](lekce-12-database-inspector-zaznamy.png)
