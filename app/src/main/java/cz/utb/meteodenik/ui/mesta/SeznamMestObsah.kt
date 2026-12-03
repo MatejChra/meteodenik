@@ -74,15 +74,16 @@ fun SeznamMestObsah(
                 onTextZmena = onNoveMestoZmena,
                 onPridat = onPridatMesto
             )
-            Text(
+            // Dokud Room neodpověděl (seznam prázdný a načítá se), neukazuju „0 měst“ ani prázdný text.
+            val cekamNaDatabazi = stav.nacitaSe && stav.mesta.isEmpty()
+            if (!cekamNaDatabazi) Text(
                 text = pluralStringResource(R.plurals.mesta_pocet, stav.mesta.size, stav.mesta.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )
             if (stav.mesta.isEmpty()) {
-                // během načítání prázdný text neukazuju – Room ještě nemusel odpovědět
-                if (!stav.nacitaSe) Text(
+                if (!cekamNaDatabazi) Text(
                     text = stringResource(R.string.mesta_prazdno),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -37,7 +37,7 @@ fun SeznamMestObrazovka(
                     TextButton(onClick = viewModel::prepniJednotku) {
                         Text(stringResource(R.string.prepnout_jednotky))
                     }
-                    // Gesto uživatele = vynucená obnova, cache Repository se obejde.
+                    // Gesto uživatele = vynucená obnova (cache v paměti už není, data jdou rovnou do Roomu).
                     TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
