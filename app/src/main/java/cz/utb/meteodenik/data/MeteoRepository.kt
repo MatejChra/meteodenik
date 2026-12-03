@@ -13,7 +13,8 @@ interface MeteoRepository {
     /** OBNOVA: síť -> zápis do databáze. null = úspěch, jinak důvod selhání. Data nevrací. */
     suspend fun obnovPocasi(vynutit: Boolean = false): DuvodSelhani?
 
-    suspend fun pridejMesto(nalezene: NalezeneMesto)
+    /** true = přidáno, false = takové město už v databázi je. */
+    suspend fun pridejMesto(nalezene: NalezeneMesto): Boolean
     suspend fun smazMesto(mesto: Mesto)
     suspend fun najdiMesta(dotaz: String): VysledekSite<List<NalezeneMesto>>
 }

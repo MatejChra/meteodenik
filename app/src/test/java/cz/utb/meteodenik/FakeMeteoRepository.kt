@@ -22,7 +22,7 @@ class FakeMeteoRepository : MeteoRepository {
         pocetObnov++
         return chybaObnovy
     }
-    override suspend fun pridejMesto(nalezene: NalezeneMesto) = Unit
+    override suspend fun pridejMesto(nalezene: NalezeneMesto) = true
     override suspend fun smazMesto(mesto: Mesto) = Unit
     override suspend fun najdiMesta(dotaz: String) =
         VysledekSite.Uspech(emptyList<NalezeneMesto>())

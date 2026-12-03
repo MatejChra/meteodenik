@@ -27,9 +27,6 @@ class MeteoRepositoryImpl @Inject constructor(
         dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
     override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
-        if (dao.nactiMesta().isEmpty()) {     // DOČASNĚ – dokud nemáte přidávání měst
-            dao.vlozMesto(MestoEntity(nazev = "Zlín", sirka = 49.2265, delka = 17.6683))
-        }
         var prvniChyba: DuvodSelhani? = null
         for (mesto in dao.nactiMesta()) {
             // toDomain() je uvnitř bezpecneVolani – chybný čas skončí jako NEPLATNA_ODPOVED, ne pádem.
@@ -57,9 +54,11 @@ class MeteoRepositoryImpl @Inject constructor(
         return prvniChyba
     }
 
-    override suspend fun pridejMesto(nalezene: NalezeneMesto) {
-        dao.vlozMesto(MestoEntity(nazev = nalezene.nazev, sirka = nalezene.sirka, delka = nalezene.delka))
-        // Žádné volání sítě – nové město se doplní při nejbližší obnově.
+    override suspend fun pridejMesto(nalezene: NalezeneMesto): Boolean {
+        // OnConflictStrategy.IGNORE + unikátní index na názvu: duplicita vrátí -1 místo pádu.
+        val id = dao.vlozMesto(MestoEntity(nazev = nalezene.nazev, sirka = nalezene.sirka, delka = nalezene.delka))
+        // Žádné volání sítě – počasí nového města doplní nejbližší obnova.
+        return id != -1L
     }
 
     override suspend fun smazMesto(mesto: Mesto) =

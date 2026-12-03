@@ -54,6 +54,8 @@ fun SeznamMestObrazovka(
             onZkusitZnovu = { viewModel.obnov(vynutit = true) },
             onMestoKliknuto = onMestoKliknuto,     // o navigaci rozhodne NavHost, id nese cesta Detail(mestoId)
             onSmazatMesto = viewModel::smazMesto,
+            onNoveMestoZmena = viewModel::zmenNoveMesto,
+            onPridatMesto = viewModel::pridejMesto,
             polohaKarta = { PolohaKarta(onPolohaPovolena = {}) },
             modifier = Modifier.padding(insety)
         )

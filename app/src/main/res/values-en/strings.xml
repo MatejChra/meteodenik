@@ -6,6 +6,8 @@
     <string name="mesta_prazdno">No cities yet. Add the first one.</string>
     <string name="mesto_pole_label">City name</string>
     <string name="mesto_pridat">Add</string>
+    <string name="mesto_nenalezeno">We couldn\'t find the city “%1$s”.</string>
+    <string name="mesto_uz_existuje">%1$s is already on your list.</string>
     <string name="mesto_teplota_neznama">Temperature not known yet</string>
     <string name="mesto_avatar_popis">City badge</string>
     <plurals name="mesta_pocet">

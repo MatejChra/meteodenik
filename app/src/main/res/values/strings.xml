@@ -6,6 +6,8 @@
     <string name="mesta_prazdno">Zatím tu není žádné město. Přidejte první.</string>
     <string name="mesto_pole_label">Název města</string>
     <string name="mesto_pridat">Přidat</string>
+    <string name="mesto_nenalezeno">Město „%1$s“ jsme nenašli.</string>
+    <string name="mesto_uz_existuje">%1$s už v seznamu máte.</string>
     <string name="mesto_teplota_neznama">Teplotu zatím neznáme</string>
     <string name="mesto_avatar_popis">Značka města</string>
     <plurals name="mesta_pocet">
