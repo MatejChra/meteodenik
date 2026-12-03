@@ -1,17 +1,13 @@
 package cz.utb.meteodenik.ui.mesta
 
 import cz.utb.meteodenik.data.DuvodSelhani
-import cz.utb.meteodenik.model.MeteoZaznam
-import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.model.MestoSPocasim
 
-data class MestoSPocasim(
-    val mesto: Mesto,
-    val pocasi: MeteoZaznam? = null      // null = pro toto město ještě nemáme data
-)
-
+// MestoSPocasim se přesunulo do model. vybraneMestoId zmizelo – otevřené město nese navigační cesta Detail(mestoId).
 data class MestaUiState(
     val mesta: List<MestoSPocasim> = emptyList(),
-    val vybraneMestoId: Int? = null,
+    val jednotka: JednotkaTeploty = JednotkaTeploty.CELSIUS,   // z DataStore
     val nacitaSe: Boolean = false,
-    val chyba: DuvodSelhani? = null      // změna proti lekci 08: výčet, ne Int – text si najde až UI
+    val chyba: DuvodSelhani? = null
 )

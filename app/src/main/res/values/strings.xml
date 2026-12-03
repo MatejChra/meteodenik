@@ -31,11 +31,10 @@
 
     <!-- detail města -->
     <string name="zpet">Zpět</string>
-    <string name="teplota_format">%1$.1f °C</string>
     <string name="mesto_nezname">Neznámé město</string>
 
     <!-- popis počasí a detail (cvičení 11.1) -->
-    <string name="mesto_pocasi">%1$.1f °C · %2$s</string>
+    <string name="mesto_pocasi">%1$s · %2$s</string>
     <string name="pocasi_jasno">jasno</string>
     <string name="pocasi_polojasno">polojasno</string>
     <string name="pocasi_zatazeno">zataženo</string>
@@ -49,6 +48,12 @@
     <string name="detail_vlhkost">Vlhkost: %1$d %%</string>
     <string name="detail_vitr">Vítr: %1$.1f km/h</string>
     <string name="detail_cas_mereni">Měřeno: %1$s</string>
+
+    <!-- jednotky (lekce 12) -->
+    <string name="teplota_s_jednotkou">%1$.1f %2$s</string>
+    <string name="prepnout_jednotky">°C / °F</string>
+    <string name="jednotka_celsius" translatable="false">°C</string>
+    <string name="jednotka_fahrenheit" translatable="false">°F</string>
 
     <!-- karta s polohou -->
     <string name="poloha_zjistit">Zjistit moji polohu</string>

@@ -2,10 +2,8 @@ package cz.utb.meteodenik.ui.detail
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -16,14 +14,14 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.utb.meteodenik.R
-import cz.utb.meteodenik.data.DuvodSelhani
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
-import cz.utb.meteodenik.ui.mesta.ChybovyRadek
+import cz.utb.meteodenik.ui.mesta.Teplota
 import cz.utb.meteodenik.ui.popis
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -34,30 +32,23 @@ import java.time.format.FormatStyle
 @Composable
 fun DetailObrazovka(
     onZpet: () -> Unit,
-    viewModel: DetailViewModel = viewModel()
+    viewModel: DetailViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
-    DetailObsah(
-        stav = stav,
-        onZpet = onZpet,
-        onZkusitZnovu = { viewModel.nactiPocasi(vynutit = true) }
-    )
+    DetailObsah(stav = stav, onZpet = onZpet)
 }
 
 @Composable
 private fun DetailObsah(
     stav: DetailUiState,
     onZpet: () -> Unit,
-    modifier: Modifier = Modifier,
-    onZkusitZnovu: () -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     val mesto = stav.mesto
 
     Scaffold(modifier = modifier) { insety ->
+        // Detail čte jen poslední měření z databáze – síť (a tedy načítání a chyby) řeší seznam.
         Column(modifier = Modifier.padding(insety)) {
-            if (stav.nacitaSe) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            }
             Column(modifier = Modifier.padding(16.dp)) {
                 // Město s daným id nemusí existovat (např. bylo mezitím smazáno).
                 Text(
@@ -65,15 +56,7 @@ private fun DetailObsah(
                     style = MaterialTheme.typography.headlineMedium
                 )
                 if (mesto != null) {
-                    val duvod = stav.chyba
-                    if (duvod != null) {
-                        ChybovyRadek(
-                            duvod = duvod,
-                            onZkusitZnovu = onZkusitZnovu,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                    }
-                    PocasiBlok(pocasi = stav.pocasi)
+                    PocasiBlok(pocasi = stav.pocasi, jednotka = stav.jednotka)
                 }
                 Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                     Text(stringResource(R.string.zpet))
@@ -84,7 +67,7 @@ private fun DetailObsah(
 }
 
 @Composable
-private fun PocasiBlok(pocasi: MeteoZaznam?) {
+private fun PocasiBlok(pocasi: MeteoZaznam?, jednotka: JednotkaTeploty) {
     if (pocasi == null) {
         Text(
             text = stringResource(R.string.mesto_teplota_neznama),
@@ -93,8 +76,9 @@ private fun PocasiBlok(pocasi: MeteoZaznam?) {
         )
         return
     }
-    Text(
-        text = stringResource(R.string.teplota_format, pocasi.teplotaC),
+    Teplota(
+        stupneC = pocasi.teplotaC,
+        jednotka = jednotka,
         style = MaterialTheme.typography.displaySmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(top = 8.dp)
@@ -145,28 +129,15 @@ private fun DetailObsahPreview() {
     }
 }
 
-@Preview(name = "Detail — načítání", showBackground = true)
+@Preview(name = "Detail — °F", showBackground = true)
 @Composable
-private fun DetailObsahNacitaniPreview() {
+private fun DetailObsahFahrenheitPreview() {
     MeteoDenikTheme {
         DetailObsah(
             stav = DetailUiState(
                 mesto = Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
-                nacitaSe = true
-            ),
-            onZpet = {}
-        )
-    }
-}
-
-@Preview(name = "Detail — chyba", showBackground = true)
-@Composable
-private fun DetailObsahChybaPreview() {
-    MeteoDenikTheme {
-        DetailObsah(
-            stav = DetailUiState(
-                mesto = Mesto(id = 1, nazev = "Zlín", sirka = 49.2265, delka = 17.6683),
-                chyba = DuvodSelhani.SERVER_NEODPOVIDA
+                pocasi = ukazkovePocasi,
+                jednotka = JednotkaTeploty.FAHRENHEIT
             ),
             onZpet = {}
         )

@@ -14,7 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.ui.PolohaKarta
 
@@ -23,7 +23,7 @@ import cz.utb.meteodenik.ui.PolohaKarta
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
-    viewModel: MestaViewModel = viewModel()
+    viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -33,6 +33,10 @@ fun SeznamMestObrazovka(
             TopAppBar(
                 title = { Text(text = stringResource(R.string.mesta_titulek)) },
                 actions = {
+                    // Volba jednotky jde do DataStore – seznam se přepočítá hned a přežije restart.
+                    TextButton(onClick = viewModel::prepniJednotku) {
+                        Text(stringResource(R.string.prepnout_jednotky))
+                    }
                     // Gesto uživatele = vynucená obnova, cache Repository se obejde.
                     TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
                         Text(stringResource(R.string.akce_obnovit))
@@ -48,10 +52,7 @@ fun SeznamMestObrazovka(
         SeznamMestObsah(
             stav = stav,
             onZkusitZnovu = { viewModel.obnov(vynutit = true) },
-            onMestoKliknuto = { id ->
-                viewModel.vyberMesto(id)       // id do SavedStateHandle
-                onMestoKliknuto(id)            // o navigaci rozhodne NavHost
-            },
+            onMestoKliknuto = onMestoKliknuto,     // o navigaci rozhodne NavHost, id nese cesta Detail(mestoId)
             onSmazatMesto = viewModel::smazMesto,
             polohaKarta = { PolohaKarta(onPolohaPovolena = {}) },
             modifier = Modifier.padding(insety)

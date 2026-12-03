@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)   // generuje kód pro @Serializable
+    alias(libs.plugins.ksp)                    // generátor kódu pro Room i Hilt
+    alias(libs.plugins.room)                   // export schématu databáze
+    alias(libs.plugins.hilt)                   // vkládání závislostí
 }
 
 android {
@@ -44,6 +47,9 @@ kotlin {
     }
 }
 
+room { schemaDirectory("$projectDir/schemas") }     // JSON se schématem – patří do Gitu
+ksp { arg("room.generateKotlin", "true") }          // Room generuje Kotlin
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
@@ -62,11 +68,20 @@ dependencies {
     implementation(platform(libs.okhttp.bom))                     // BOM -> platform(), ne obyčejná závislost
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging.interceptor)               // výpis provozu do Logcatu (jen debug)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)                              // ksp(), NE implementation()
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose) // hiltViewModel() v Compose
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)                // runTest, setMain
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.room.testing)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

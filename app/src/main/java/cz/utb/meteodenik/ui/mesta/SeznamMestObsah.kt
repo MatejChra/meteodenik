@@ -25,6 +25,7 @@ import cz.utb.meteodenik.R
 import cz.utb.meteodenik.data.DuvodSelhani
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.StavPocasi
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -63,7 +64,8 @@ fun SeznamMestObsah(
                 modifier = Modifier.padding(top = 8.dp)
             )
             if (stav.mesta.isEmpty()) {
-                Text(
+                // během načítání prázdný text neukazuju – Room ještě nemusel odpovědět
+                if (!stav.nacitaSe) Text(
                     text = stringResource(R.string.mesta_prazdno),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -77,7 +79,7 @@ fun SeznamMestObsah(
                     items(stav.mesta, key = { it.mesto.id }) { radek ->
                         MestoKarta(
                             radek = radek,
-                            vybrane = radek.mesto.id == stav.vybraneMestoId,
+                            jednotka = stav.jednotka,
                             onSmazat = { onSmazatMesto(radek.mesto.id) },   // id doplní až seznam
                             modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                         )
@@ -122,7 +124,7 @@ internal val ukazkovaMesta = listOf(
 private fun SeznamMestObsahPreview() {
     MeteoDenikTheme {
         SeznamMestObsah(
-            stav = MestaUiState(mesta = ukazkovaMesta, vybraneMestoId = 2),
+            stav = MestaUiState(mesta = ukazkovaMesta),
             onZkusitZnovu = {},
             onMestoKliknuto = {},
             onSmazatMesto = {}

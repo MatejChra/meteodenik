@@ -1,14 +1,19 @@
 package cz.utb.meteodenik.data
 
-import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.NalezeneMesto
+import kotlinx.coroutines.flow.Flow
 
-/** ViewModel zná jen tohle rozhraní – o Retrofitu ani o tvaru odpovědi serveru neví. */
+/** ViewModel zná jen tohle rozhraní – o Roomu, Retrofitu ani tvaru odpovědi serveru neví. */
 interface MeteoRepository {
-    /** Aktuální počasí pro dané město. Vrací doménový model. */
-    suspend fun aktualniPocasi(mesto: Mesto, vynutitObnovu: Boolean = false): VysledekSite<MeteoZaznam>
+    /** ČTENÍ: živý pohled do databáze. Nikdy nevolá síť. */
+    fun sledujMesta(): Flow<List<MestoSPocasim>>
 
-    /** Vyhledání města podle názvu (geokódování). */
+    /** OBNOVA: síť -> zápis do databáze. null = úspěch, jinak důvod selhání. Data nevrací. */
+    suspend fun obnovPocasi(vynutit: Boolean = false): DuvodSelhani?
+
+    suspend fun pridejMesto(nalezene: NalezeneMesto)
+    suspend fun smazMesto(mesto: Mesto)
     suspend fun najdiMesta(dotaz: String): VysledekSite<List<NalezeneMesto>>
 }
