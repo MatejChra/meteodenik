@@ -1,55 +1,69 @@
 package cz.utb.meteodenik.data
 
+import cz.utb.meteodenik.data.local.MestoDao
+import cz.utb.meteodenik.data.local.MestoEntity
+import cz.utb.meteodenik.data.local.ZaznamEntity
+import cz.utb.meteodenik.data.local.doDomeny
 import cz.utb.meteodenik.data.remote.GeoApi
 import cz.utb.meteodenik.data.remote.MeteoApi
-import cz.utb.meteodenik.data.remote.Sit
-import cz.utb.meteodenik.data.remote.toDomain
-import cz.utb.meteodenik.model.MeteoZaznam
+import cz.utb.meteodenik.data.remote.toDomain      // mapování DTO -> model z lekce 11
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.NalezeneMesto
-import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class MeteoRepositoryImpl(
-    private val meteoApi: MeteoApi = Sit.meteoApi,   // v testu se dá podstrčit falešné API
-    private val geoApi: GeoApi = Sit.geoApi
+// Offline-first: databáze je jediný zdroj pravdy. Cache v paměti z lekce 11 nahradil Room.
+@Singleton
+class MeteoRepositoryImpl @Inject constructor(
+    private val dao: MestoDao,
+    private val meteoApi: MeteoApi,
+    private val geoApi: GeoApi
 ) : MeteoRepository {
 
-    private data class ZaznamVCache(val zaznam: MeteoZaznam, val stazenoV: Long)
+    override fun sledujMesta(): Flow<List<MestoSPocasim>> =
+        dao.sledujMestaSMerenimi().map { radky -> radky.map { it.doDomeny() } }
 
-    // Volá se z více korutin naráz -> ConcurrentHashMap, ne HashMap.
-    private val cache = ConcurrentHashMap<Int, ZaznamVCache>()
-
-    override suspend fun aktualniPocasi(
-        mesto: Mesto,
-        vynutitObnovu: Boolean
-    ): VysledekSite<MeteoZaznam> {
-        // Rozhodnutí „z cache, nebo ze sítě“ je tady a nikde jinde.
-        val ulozene = cache[mesto.id]
-        val jeSvezi = ulozene != null &&
-            System.currentTimeMillis() - ulozene.stazenoV < PLATNOST_CACHE_MS
-        if (!vynutitObnovu && ulozene != null && jeSvezi) {
-            return VysledekSite.Uspech(ulozene.zaznam)
+    override suspend fun obnovPocasi(vynutit: Boolean): DuvodSelhani? {
+        var prvniChyba: DuvodSelhani? = null
+        for (mesto in dao.nactiMesta()) {
+            // toDomain() je uvnitř bezpecneVolani – chybný čas skončí jako NEPLATNA_ODPOVED, ne pádem.
+            when (val v = bezpecneVolani {
+                meteoApi.aktualniPocasi(sirka = mesto.sirka, delka = mesto.delka).toDomain()
+            }) {
+                is VysledekSite.Uspech -> {
+                    val z = v.data
+                    // Jediný zápis do zdroje pravdy. UI se o něm dozví Flow-em.
+                    dao.ulozZaznam(
+                        ZaznamEntity(
+                            mestoId = mesto.id,
+                            zmerenoV = z.cas,
+                            teplotaC = z.teplotaC,
+                            vlhkostProcent = z.vlhkostProcent,
+                            rychlostVetruKmH = z.rychlostVetruKmH,
+                            kodStavu = z.stav.name
+                        )
+                    )
+                }
+                is VysledekSite.Selhani ->
+                    if (prvniChyba == null) prvniChyba = v.duvod
+            }
         }
-        val vysledek = bezpecneVolani {
-            meteoApi.aktualniPocasi(sirka = mesto.sirka, delka = mesto.delka).toDomain()
-        }
-        if (vysledek is VysledekSite.Uspech) {
-            cache[mesto.id] = ZaznamVCache(vysledek.data, System.currentTimeMillis())
-        }
-        return vysledek
+        return prvniChyba
     }
+
+    override suspend fun pridejMesto(nalezene: NalezeneMesto): Boolean {
+        // OnConflictStrategy.IGNORE + unikátní index na názvu: duplicita vrátí -1 místo pádu.
+        val id = dao.vlozMesto(MestoEntity(nazev = nalezene.nazev, sirka = nalezene.sirka, delka = nalezene.delka))
+        // Žádné volání sítě – počasí nového města doplní nejbližší obnova.
+        return id != -1L
+    }
+
+    override suspend fun smazMesto(mesto: Mesto) =
+        dao.smazMesto(MestoEntity(mesto.id, mesto.nazev, mesto.sirka, mesto.delka))
 
     override suspend fun najdiMesta(dotaz: String): VysledekSite<List<NalezeneMesto>> =
-        bezpecneVolani {
-            geoApi.najdiMesta(nazev = dotaz).results.map { it.toDomain() }
-        }
-
-    private companion object {
-        const val PLATNOST_CACHE_MS = 10 * 60 * 1000L   // 10 minut
-    }
-}
-
-/** Dočasné místo, odkud si ViewModely berou Repository. V lekci 12 to udělá Hilt. */
-object Repozitare {
-    val meteo: MeteoRepository by lazy { MeteoRepositoryImpl() }
+        bezpecneVolani { geoApi.najdiMesta(nazev = dotaz).results.map { it.toDomain() } }
 }

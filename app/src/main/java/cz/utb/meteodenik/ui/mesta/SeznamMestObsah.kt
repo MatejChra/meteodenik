@@ -5,26 +5,35 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.data.DuvodSelhani
-import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
+import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.StavPocasi
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
@@ -38,6 +47,8 @@ fun SeznamMestObsah(
     onMestoKliknuto: (Int) -> Unit,
     onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onNoveMestoZmena: (String) -> Unit = {},
+    onPridatMesto: () -> Unit = {},
     polohaKarta: @Composable () -> Unit = {}   // stavová karta z lekce 06 – v náhledu prázdná
 ) {
     Column(modifier = modifier.fillMaxSize()) {
@@ -56,14 +67,23 @@ fun SeznamMestObsah(
         }
         Column(modifier = Modifier.padding(horizontal = 16.dp)) {
             polohaKarta()
-            Text(
+            PridatMestoFormular(
+                text = stav.noveMesto,
+                pridavaSe = stav.pridavaSe,
+                hlaseni = stav.hlaseniPridani,
+                onTextZmena = onNoveMestoZmena,
+                onPridat = onPridatMesto
+            )
+            // Dokud Room neodpověděl (seznam prázdný a načítá se), neukazuju „0 měst“ ani prázdný text.
+            val cekamNaDatabazi = stav.nacitaSe && stav.mesta.isEmpty()
+            if (!cekamNaDatabazi) Text(
                 text = pluralStringResource(R.plurals.mesta_pocet, stav.mesta.size, stav.mesta.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )
             if (stav.mesta.isEmpty()) {
-                Text(
+                if (!cekamNaDatabazi) Text(
                     text = stringResource(R.string.mesta_prazdno),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -77,13 +97,53 @@ fun SeznamMestObsah(
                     items(stav.mesta, key = { it.mesto.id }) { radek ->
                         MestoKarta(
                             radek = radek,
-                            vybrane = radek.mesto.id == stav.vybraneMestoId,
+                            jednotka = stav.jednotka,
                             onSmazat = { onSmazatMesto(radek.mesto.id) },   // id doplní až seznam
                             modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                         )
                     }
                 }
             }
+        }
+    }
+}
+
+/** Pole + tlačítko. Hláška pod polem říká, proč se město nepřidalo. */
+@Composable
+private fun PridatMestoFormular(
+    text: String,
+    pridavaSe: Boolean,
+    hlaseni: HlaseniPridani?,
+    onTextZmena: (String) -> Unit,
+    onPridat: () -> Unit
+) {
+    Column(modifier = Modifier.padding(top = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = text,
+                onValueChange = onTextZmena,
+                label = { Text(stringResource(R.string.mesto_pole_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { onPridat() }),
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Button(onClick = onPridat, enabled = text.isNotBlank() && !pridavaSe) {
+                Text(stringResource(R.string.mesto_pridat))
+            }
+        }
+        if (hlaseni != null) {
+            Text(
+                text = when (hlaseni) {
+                    is HlaseniPridani.Nenalezeno -> stringResource(R.string.mesto_nenalezeno, hlaseni.dotaz)
+                    is HlaseniPridani.UzExistuje -> stringResource(R.string.mesto_uz_existuje, hlaseni.nazev)
+                    is HlaseniPridani.ChybaSite -> stringResource(hlaseni.duvod.textProUzivatele())
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(top = 4.dp)
+            )
         }
     }
 }
@@ -122,7 +182,7 @@ internal val ukazkovaMesta = listOf(
 private fun SeznamMestObsahPreview() {
     MeteoDenikTheme {
         SeznamMestObsah(
-            stav = MestaUiState(mesta = ukazkovaMesta, vybraneMestoId = 2),
+            stav = MestaUiState(mesta = ukazkovaMesta),
             onZkusitZnovu = {},
             onMestoKliknuto = {},
             onSmazatMesto = {}
@@ -149,6 +209,23 @@ private fun SeznamMestObsahChybaPreview() {
     MeteoDenikTheme {
         SeznamMestObsah(
             stav = MestaUiState(mesta = ukazkovaMesta, chyba = DuvodSelhani.BEZ_PRIPOJENI),
+            onZkusitZnovu = {},
+            onMestoKliknuto = {},
+            onSmazatMesto = {}
+        )
+    }
+}
+
+@Preview(name = "Seznam — město už existuje", showBackground = true)
+@Composable
+private fun SeznamMestObsahDuplikatPreview() {
+    MeteoDenikTheme {
+        SeznamMestObsah(
+            stav = MestaUiState(
+                mesta = ukazkovaMesta,
+                noveMesto = "Zlín",
+                hlaseniPridani = HlaseniPridani.UzExistuje("Zlín")
+            ),
             onZkusitZnovu = {},
             onMestoKliknuto = {},
             onSmazatMesto = {}

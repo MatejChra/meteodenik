@@ -1,7 +1,6 @@
 package cz.utb.meteodenik.ui.mesta
 
 import android.content.res.Configuration
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,21 +28,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.ui.popis
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
 @Composable
 fun MestoKarta(
     radek: MestoSPocasim,
+    jednotka: JednotkaTeploty,         // z DataStore – přepočet °C/°F dělá UI
     onSmazat: () -> Unit,              // karta neví, jak se maže – jen to ohlásí
-    modifier: Modifier = Modifier,
-    vybrane: Boolean = false           // vybrané město dostane rámeček
+    modifier: Modifier = Modifier
 ) {
     val mesto = radek.mesto
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        border = if (vybrane) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -72,14 +70,13 @@ fun MestoKarta(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                // Formát čísla je ve strings.xml (desetinná čárka podle jazyka), ne "%.1f".format().
-                // „-3,7 °C · polojasno“ – popis stavu je ze strings.xml (cvičení 11.1).
+                // „-3,7 °C · polojasno“ – teplota v jednotce z nastavení, popis stavu ze strings.xml.
                 val pocasi = radek.pocasi
                 Text(
                     text = if (pocasi != null) {
                         stringResource(
                             R.string.mesto_pocasi,
-                            pocasi.teplotaC,
+                            teplotaText(pocasi.teplotaC, jednotka),
                             stringResource(pocasi.stav.popis())
                         )
                     } else {
@@ -110,9 +107,9 @@ fun MestoKarta(
 private fun MestoKartaPreview() {
     MeteoDenikTheme {
         Column(modifier = Modifier.padding(16.dp)) {
-            MestoKarta(radek = ukazkovaMesta[0], onSmazat = {})
+            MestoKarta(radek = ukazkovaMesta[0], jednotka = JednotkaTeploty.CELSIUS, onSmazat = {})
             Spacer(modifier = Modifier.height(8.dp))
-            MestoKarta(radek = ukazkovaMesta[2], onSmazat = {}, vybrane = true)
+            MestoKarta(radek = ukazkovaMesta[1], jednotka = JednotkaTeploty.FAHRENHEIT, onSmazat = {})
         }
     }
 }

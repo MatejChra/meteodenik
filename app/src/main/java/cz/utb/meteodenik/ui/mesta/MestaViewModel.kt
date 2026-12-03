@@ -1,84 +1,117 @@
 package cz.utb.meteodenik.ui.mesta
 
 import android.util.Log
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import cz.utb.meteodenik.data.DuvodSelhani
-import cz.utb.meteodenik.data.MestaZdroj
 import cz.utb.meteodenik.data.MeteoRepository
-import cz.utb.meteodenik.data.Repozitare
 import cz.utb.meteodenik.data.VysledekSite
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.data.nastaveni.Nastaveni
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-private const val KLIC_VYBRANE_MESTO = "vybraneMestoId"   // z lekce 08
-
-class MestaViewModel(
-    private val savedStateHandle: SavedStateHandle
+@HiltViewModel
+class MestaViewModel @Inject constructor(
+    private val repository: MeteoRepository,   // Hilt podá implementaci (RepositoryModul)
+    private val nastaveni: Nastaveni
 ) : ViewModel() {
 
-    // Dočasně přes singleton. V lekci 12 sem Hilt vloží repository konstruktorem.
-    private val repository: MeteoRepository = Repozitare.meteo
-
-    // Zapisovat smí jen ViewModel; ven jde typ StateFlow, takže UI do něj zapsat nemůže.
-    private val _uiState = MutableStateFlow(
-        MestaUiState(
-            mesta = vychoziMesta(),
-            vybraneMestoId = savedStateHandle.get<Int>(KLIC_VYBRANE_MESTO)
-        )
+    /** Stav, který nepatří do databáze: probíhá obnova? je chyba? co je napsané ve formuláři? */
+    private data class StavAkce(
+        val nacitaSe: Boolean = false,
+        val chyba: DuvodSelhani? = null,
+        val noveMesto: String = "",
+        val pridavaSe: Boolean = false,
+        val hlaseniPridani: HlaseniPridani? = null
     )
-    val uiState: StateFlow<MestaUiState> = _uiState.asStateFlow()
 
-    init {
-        obnov()     // jen jednou – při otočení se ViewModel nevytváří znovu, takže ani nestahuje
-    }
+    private val stavAkce = MutableStateFlow(StavAkce())
 
-    fun vyberMesto(id: Int) {
-        savedStateHandle[KLIC_VYBRANE_MESTO] = id
-        _uiState.update { it.copy(vybraneMestoId = id) }
-    }
+    // Tři zdroje -> jeden stav obrazovky. Data jdou do UI jen z databáze.
+    val uiState: StateFlow<MestaUiState> = combine(
+        repository.sledujMesta(),   // z Roomu
+        nastaveni.jednotka,         // z DataStore
+        stavAkce                    // z paměti
+    ) { mesta, jednotka, akce ->
+        MestaUiState(
+            mesta = mesta,
+            jednotka = jednotka,
+            nacitaSe = akce.nacitaSe,
+            chyba = akce.chyba,
+            noveMesto = akce.noveMesto,
+            pridavaSe = akce.pridavaSe,
+            hlaseniPridani = akce.hlaseniPridani
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),   // přežije otočení, na pozadí se zastaví
+        initialValue = MestaUiState(nacitaSe = true)
+    )
 
-    // Mazání ze cvičení 7.2 zůstává; počasí ostatních měst se tím nemění.
-    fun smazMesto(id: Int) {
-        MestaZdroj.smaz(id)
-        if (_uiState.value.vybraneMestoId == id) savedStateHandle[KLIC_VYBRANE_MESTO] = null
-        _uiState.update { stav ->
-            stav.copy(
-                mesta = stav.mesta.filterNot { radek -> radek.mesto.id == id },
-                vybraneMestoId = stav.vybraneMestoId.takeIf { it != id }
-            )
-        }
-    }
+    init { obnov() }
 
-    /** vynutit = true jen při gestu uživatele (Obnovit, Zkusit znovu) – obejde cache Repository. */
     fun obnov(vynutit: Boolean = false) {
         viewModelScope.launch {
-            _uiState.update { it.copy(nacitaSe = true, chyba = null) }
-            try {
-                var prvniChyba: DuvodSelhani? = null
-                val doplnena = _uiState.value.mesta.map { radek ->
-                    when (val vysledek = repository.aktualniPocasi(radek.mesto, vynutit)) {
-                        is VysledekSite.Uspech -> radek.copy(pocasi = vysledek.data)
-                        is VysledekSite.Selhani -> {
-                            if (prvniChyba == null) prvniChyba = vysledek.duvod
-                            radek       // ponecháme, co už bylo načtené
-                        }
-                    }
-                }
-                _uiState.update { it.copy(mesta = doplnena, chyba = prvniChyba) }
-            } finally {
-                _uiState.update { it.copy(nacitaSe = false) }   // i při zrušení
-            }
+            stavAkce.update { it.copy(nacitaSe = true, chyba = null) }
+            val chyba = repository.obnovPocasi(vynutit)    // obnova nevrací data, jen důvod selhání
+            stavAkce.update { it.copy(nacitaSe = false, chyba = chyba) }
         }
     }
 
-    // Města z MestaZdroj, počasí zatím nemáme – doplní ho obnov().
-    private fun vychoziMesta(): List<MestoSPocasim> =
-        MestaZdroj.mesta.value.map { mesto -> MestoSPocasim(mesto) }
+    fun zmenNoveMesto(text: String) {
+        stavAkce.update { it.copy(noveMesto = text, hlaseniPridani = null) }
+    }
+
+    // Cvičení 12.1: geokódování -> první výsledek -> zápis do Roomu. Do seznamu nic nepřidávám ručně,
+    // nový řádek přijde sám z databázového Flow.
+    fun pridejMesto() {
+        val dotaz = stavAkce.value.noveMesto.trim()
+        if (dotaz.isEmpty() || stavAkce.value.pridavaSe) return
+        viewModelScope.launch {
+            stavAkce.update { it.copy(pridavaSe = true, hlaseniPridani = null) }
+            val hlaseni: HlaseniPridani? = when (val v = repository.najdiMesta(dotaz)) {
+                is VysledekSite.Selhani -> HlaseniPridani.ChybaSite(v.duvod)
+                is VysledekSite.Uspech -> {
+                    val nalezene = v.data.firstOrNull()
+                    when {
+                        nalezene == null -> HlaseniPridani.Nenalezeno(dotaz)
+                        !repository.pridejMesto(nalezene) -> HlaseniPridani.UzExistuje(nalezene.nazev)
+                        else -> null
+                    }
+                }
+            }
+            stavAkce.update {
+                it.copy(
+                    pridavaSe = false,
+                    hlaseniPridani = hlaseni,
+                    noveMesto = if (hlaseni == null) "" else it.noveMesto   // po úspěchu pole vyčistím
+                )
+            }
+            if (hlaseni == null) obnov()   // nové město ještě nemá počasí
+        }
+    }
+
+    fun prepniJednotku() {
+        viewModelScope.launch {
+            val nova = if (uiState.value.jednotka == JednotkaTeploty.CELSIUS)
+                JednotkaTeploty.FAHRENHEIT else JednotkaTeploty.CELSIUS
+            nastaveni.nastavJednotku(nova)
+        }
+    }
+
+    // Mazání ze cvičení 7.2 – teď přímo v databázi, seznam se překreslí sám přes Flow.
+    fun smazMesto(id: Int) {
+        val mesto = uiState.value.mesta.firstOrNull { it.mesto.id == id }?.mesto ?: return
+        viewModelScope.launch { repository.smazMesto(mesto) }
+    }
 
     // Měřák ze cvičení 8.1: při otočení se nevypíše, při opuštění obrazovky ano.
     override fun onCleared() {
