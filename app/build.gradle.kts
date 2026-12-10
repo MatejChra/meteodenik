@@ -74,6 +74,9 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose) // hiltViewModel() v Compose
+    implementation(libs.androidx.work.runtime.ktx)                 // WorkManager + CoroutineWorker
+    implementation(libs.androidx.hilt.work)                        // @HiltWorker, HiltWorkerFactory
+    ksp(libs.androidx.hilt.compiler)                               // generátor pro @HiltWorker (androidx.hilt)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)                // runTest, setMain
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -82,6 +85,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.work.testing)          // WorkManagerTestInitHelper
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
