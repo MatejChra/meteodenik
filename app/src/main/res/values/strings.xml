@@ -33,6 +33,9 @@
     <!-- práce na pozadí (lekce 09) -->
     <string name="prace_naplanovat">Naplánovat aktualizaci</string>
     <string name="prace_aktualizovat_hned">Aktualizovat hned</string>
+    <string name="historie_nacti">Načti historii</string>
+    <string name="historie_hodnoty">Týden: %1$s</string>
+    <string name="historie_chyba">Chyba: %1$s</string>
 
     <!-- detail města -->
     <string name="zpet">Zpět</string>

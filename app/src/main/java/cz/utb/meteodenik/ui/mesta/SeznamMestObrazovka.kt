@@ -70,6 +70,11 @@ fun SeznamMestObrazovka(
                     Text(stringResource(R.string.prace_aktualizovat_hned))
                 }
             }
+            // Cvičení 9.1: historie z blokujícího zdroje, načtená main-safe
+            HistorieSekce(
+                jednotka = stav.jednotka,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+            )
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },

@@ -31,6 +31,9 @@
     <!-- background work (lesson 09) -->
     <string name="prace_naplanovat">Schedule update</string>
     <string name="prace_aktualizovat_hned">Update now</string>
+    <string name="historie_nacti">Load history</string>
+    <string name="historie_hodnoty">Week: %1$s</string>
+    <string name="historie_chyba">Error: %1$s</string>
 
     <!-- city detail -->
     <string name="zpet">Back</string>
