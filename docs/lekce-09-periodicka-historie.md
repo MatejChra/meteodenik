@@ -38,4 +38,13 @@
 |---|---|
 | ![](lekce-09-stav-ulohy-running.png) | ![](lekce-09-stav-ulohy-enqueued.png) |
 
-Snímek z Background Task Inspectoru (Task Details) dodám ručně z Android Studia.
+## Background Task Inspector (Pixel 8 API 36)
+
+V App Inspection › Background Task Inspector jsou oba workery ve stavu **Enqueued**. Task Details
+pro `HistorieWorker` ukazuje značku `"meteo"`, v Execution › Constraints „Network must be connected“
+a „Requires battery not low“ a Frequency: Periodic. Podřízené řádky `SystemJobService` jsou záznamy
+systémového plánovače, do kterého WorkManager úlohu předává.
+
+![Task Details HistorieWorker](lekce-09-background-task-inspector.png)
+
+![Seznam workerů](lekce-09-background-task-inspector-seznam.png)
