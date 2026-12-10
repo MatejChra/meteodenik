@@ -28,6 +28,9 @@
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="akce_zkusit_znovu">Try again</string>
     <string name="akce_obnovit">Refresh</string>
+    <!-- background work (lesson 09) -->
+    <string name="prace_naplanovat">Schedule update</string>
+    <string name="prace_aktualizovat_hned">Update now</string>
 
     <!-- city detail -->
     <string name="zpet">Back</string>

@@ -1,7 +1,11 @@
 package cz.utb.meteodenik.ui.mesta
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -12,10 +16,13 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.prace.Planovac
 import cz.utb.meteodenik.ui.PolohaKarta
 
 // Stavová obrazovka: jako jediná zná ViewModel. Obsah je v SeznamMestObsah.kt.
@@ -26,6 +33,7 @@ fun SeznamMestObrazovka(
     viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current   // WorkManager se plánuje odsud, Context do ViewModelu nedávám
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -49,15 +57,28 @@ fun SeznamMestObrazovka(
             )
         }
     ) { insety ->
-        SeznamMestObsah(
-            stav = stav,
-            onZkusitZnovu = { viewModel.obnov(vynutit = true) },
-            onMestoKliknuto = onMestoKliknuto,     // o navigaci rozhodne NavHost, id nese cesta Detail(mestoId)
-            onSmazatMesto = viewModel::smazMesto,
-            onNoveMestoZmena = viewModel::zmenNoveMesto,
-            onPridatMesto = viewModel::pridejMesto,
-            polohaKarta = { PolohaKarta(onPolohaPovolena = {}) },
-            modifier = Modifier.padding(insety)
-        )
+        Column(modifier = Modifier.padding(insety)) {
+            // Lekce 09: úlohy na pozadí přes WorkManager (AktualizaceWorker s Hiltem)
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(onClick = { Planovac.naplanujDenniAktualizaci(context) }) {
+                    Text(stringResource(R.string.prace_naplanovat))
+                }
+                Button(onClick = { Planovac.aktualizujHned(context) }) {
+                    Text(stringResource(R.string.prace_aktualizovat_hned))
+                }
+            }
+            SeznamMestObsah(
+                stav = stav,
+                onZkusitZnovu = { viewModel.obnov(vynutit = true) },
+                onMestoKliknuto = onMestoKliknuto,     // o navigaci rozhodne NavHost, id nese cesta Detail(mestoId)
+                onSmazatMesto = viewModel::smazMesto,
+                onNoveMestoZmena = viewModel::zmenNoveMesto,
+                onPridatMesto = viewModel::pridejMesto,
+                polohaKarta = { PolohaKarta(onPolohaPovolena = {}) }
+            )
+        }
     }
 }

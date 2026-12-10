@@ -30,6 +30,9 @@
     <string name="chyba_jina_site">Spojení se nepovedlo dokončit.</string>
     <string name="akce_zkusit_znovu">Zkusit znovu</string>
     <string name="akce_obnovit">Obnovit</string>
+    <!-- práce na pozadí (lekce 09) -->
+    <string name="prace_naplanovat">Naplánovat aktualizaci</string>
+    <string name="prace_aktualizovat_hned">Aktualizovat hned</string>
 
     <!-- detail města -->
     <string name="zpet">Zpět</string>
