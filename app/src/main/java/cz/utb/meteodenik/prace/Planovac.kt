@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit
 /** Jediné místo, kde se zakládají úlohy WorkManageru. Volá se z UI (Context do ViewModelu nedávám). */
 object Planovac {
     const val JMENO_DENNI_AKTUALIZACE = "denni-aktualizace"
+    const val JMENO_HISTORIE = "historie-aktualizace"
     const val ZNACKA = "meteo"
 
     fun naplanujDenniAktualizaci(context: Context) {
@@ -31,6 +32,26 @@ object Planovac {
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
             JMENO_DENNI_AKTUALIZACE,
             ExistingPeriodicWorkPolicy.UPDATE,     // druhé klepnutí nepřidá kopii
+            pozadavek
+        )
+    }
+
+    /** Cvičení 9.2: unikátní periodická úloha s historií města (min. interval 15 min). */
+    fun naplanujHistorii(context: Context, nazevMesta: String = "Zlín") {
+        val pozadavek = PeriodicWorkRequestBuilder<HistorieWorker>(15, TimeUnit.MINUTES)
+            .setInputData(workDataOf(HistorieWorker.KLIC_MESTO to nazevMesta))
+            .setConstraints(
+                Constraints.Builder()
+                    .setRequiredNetworkType(NetworkType.CONNECTED)
+                    .setRequiresBatteryNotLow(true)
+                    .build()
+            )
+            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+            .addTag(ZNACKA)
+            .build()
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            JMENO_HISTORIE,
+            ExistingPeriodicWorkPolicy.UPDATE,
             pozadavek
         )
     }

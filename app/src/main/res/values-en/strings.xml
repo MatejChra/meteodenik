@@ -34,6 +34,9 @@
     <string name="historie_nacti">Load history</string>
     <string name="historie_hodnoty">Week: %1$s</string>
     <string name="historie_chyba">Error: %1$s</string>
+    <string name="historie_naplanovat">Schedule history</string>
+    <string name="historie_stav_ulohy">Task state: %1$s</string>
+    <string name="historie_stav_zadny">not scheduled</string>
 
     <!-- city detail -->
     <string name="zpet">Back</string>
