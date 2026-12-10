@@ -39,3 +39,7 @@ Další ověření:
 
 Text chyby („Historie není k dispozici“) jde přímo z `error()` v simulovaném zdroji, proto je i v anglické
 verzi česky. Překládá se jen předpona „Chyba:“ / „Error:“.
+
+| Načítání (mezitím přepnuto na °F) | Hodnoty | Chyba |
+|---|---|---|
+| ![](lekce-09-historie-nacitani.png) | ![](lekce-09-historie-hodnoty.png) | ![](lekce-09-historie-chyba.png) |
