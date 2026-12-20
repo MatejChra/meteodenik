@@ -1,25 +1,26 @@
 # MeteoDeník
 
-Android aplikace v Kotlinu a Jetpack Compose pro sledování počasí ve městech, která si uživatel přidá.
+MeteoDeník je Android aplikace v Kotlinu a Jetpack Compose pro sledování počasí ve vybraných městech.
 
-## Co aplikace umí
+## Funkce
 
 - seznam měst s aktuální teplotou a počasím z Open-Meteo, detail města
-- přidání města podle názvu (geokódování) a smazání
-- funguje i offline: data se ukládají do databáze a obnoví se, až je síť
-- přepínání °C / °F, volba se pamatuje i po restartu
-- zjištění přibližné polohy (s žádostí o oprávnění)
+- přidání města podle názvu (geokódování) a jeho odebrání
+- offline režim: data se ukládají do lokální databáze a obnovují se po připojení k síti
+- přepínání jednotek °C / °F, volba se ukládá i po restartu aplikace
+- zjištění přibližné polohy zařízení (s žádostí o oprávnění)
 - automatická aktualizace počasí na pozadí
-- export seznamu do CSV a jeho sdílení do jiné aplikace
-- obrázek k městu vybraný ze souborů telefonu
-- čeština a angličtina
+- export seznamu měst do CSV a jeho sdílení do jiné aplikace
+- přiřazení obrázku k městu ze souborů zařízení
+- lokalizace do češtiny a angličtiny
 
 ## Použité technologie
 
 Compose, Navigation, ViewModel + StateFlow, Retrofit, Room, DataStore, Hilt, WorkManager, FileProvider
 a vlastní ContentProvider.
 
-Min. Android 8.0 (API 26), cílové API 36. Spuštění: otevřít v Android Studiu a dát Run, žádný API klíč není potřeba.
+Minimální verze Android 8.0 (API 26), cílové API 36. Projekt se otevře v Android Studiu a spustí přes Run,
+API klíč není potřeba.
 
 ## Lekce
 
@@ -33,7 +34,7 @@ Min. Android 8.0 (API 26), cílové API 36. Spuštění: otevřít v Android Stu
 - 11: síť a REST API (Retrofit, Open-Meteo)
 - 12: Room, DataStore, Hilt, offline režim
 
-Každá lekce má svou větev `lekce-NN-…` sloučenou do `main`. Poznámky a snímky z cvičení jsou ve složce
+Každá lekce je ve vlastní větvi `lekce-NN-…`, sloučené do `main`. Poznámky a snímky z cvičení jsou ve složce
 [`docs/`](docs/).
 
 Autor: Matěj Chrastina
