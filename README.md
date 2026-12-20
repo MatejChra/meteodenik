@@ -1,7 +1,6 @@
 # MeteoDeník
 
-Android aplikace v Kotlinu a Jetpack Compose, kterou jsem dělal v předmětu Mobilní technologie (UTB FAI).
-Sleduje počasí ve městech, která si uživatel přidá.
+Android aplikace v Kotlinu a Jetpack Compose pro sledování počasí ve městech, která si uživatel přidá.
 
 ## Co aplikace umí
 
