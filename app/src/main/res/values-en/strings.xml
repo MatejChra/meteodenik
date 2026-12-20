@@ -81,4 +81,9 @@
     <string name="export_chooser">Send the export via…</string>
     <string name="export_predmet">Weather Diary export</string>
     <string name="export_selhal">Export failed</string>
+
+    <!-- city picture via SAF (lesson 10) -->
+    <string name="vyber_obrazek">Choose picture</string>
+    <string name="obrazek_mesta">City picture</string>
+    <string name="obrazek_chyba">The picture could not be loaded</string>
 </resources>

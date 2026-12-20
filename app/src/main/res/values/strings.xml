@@ -85,4 +85,9 @@
     <string name="export_chooser">Poslat export přes…</string>
     <string name="export_predmet">Export MeteoDeníku</string>
     <string name="export_selhal">Export se nepodařil</string>
+
+    <!-- obrázek města přes SAF (lekce 10) -->
+    <string name="vyber_obrazek">Vybrat obrázek</string>
+    <string name="obrazek_mesta">Obrázek města</string>
+    <string name="obrazek_chyba">Obrázek se nepodařilo načíst</string>
 </resources>
