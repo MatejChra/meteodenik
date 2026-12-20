@@ -75,4 +75,10 @@
     <!-- business card (exercise 7.1) -->
     <string name="vizitka_avatar_popis">Profile picture: %1$s</string>
     <string name="vizitka_email_popis">Email: %1$s</string>
+
+    <!-- CSV export (exercise 10.1) -->
+    <string name="export_csv_popis">Export the diary to CSV and share it</string>
+    <string name="export_chooser">Send the export via…</string>
+    <string name="export_predmet">Weather Diary export</string>
+    <string name="export_selhal">Export failed</string>
 </resources>

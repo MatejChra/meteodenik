@@ -41,6 +41,8 @@ fun SeznamMestObrazovka(
             TopAppBar(
                 title = { Text(text = stringResource(R.string.mesta_titulek)) },
                 actions = {
+                    // Cvičení 10.1: export seznamu do CSV a sdílení přes FileProvider
+                    TlacitkoExportCsv(mesta = stav.mesta)
                     // Volba jednotky jde do DataStore – seznam se přepočítá hned a přežije restart.
                     TextButton(onClick = viewModel::prepniJednotku) {
                         Text(stringResource(R.string.prepnout_jednotky))
