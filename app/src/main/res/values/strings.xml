@@ -79,4 +79,24 @@
     <!-- vizitka (cvičení 7.1) -->
     <string name="vizitka_avatar_popis">Profilový obrázek: %1$s</string>
     <string name="vizitka_email_popis">E-mail: %1$s</string>
+
+    <!-- export CSV (cvičení 10.1) -->
+    <string name="export_csv_popis">Exportovat deník do CSV a sdílet</string>
+    <string name="export_chooser">Poslat export přes…</string>
+    <string name="export_predmet">Export MeteoDeníku</string>
+    <string name="export_selhal">Export se nepodařil</string>
+
+    <!-- obrázek města přes SAF (lekce 10) -->
+    <string name="vyber_obrazek">Vybrat obrázek</string>
+    <string name="obrazek_mesta">Obrázek města</string>
+    <string name="obrazek_chyba">Obrázek se nepodařilo načíst</string>
+
+    <!-- MestaProvider přes ContentResolver (cvičení 10.2) -->
+    <string name="provider_titulek">MestaProvider přes ContentResolver</string>
+    <string name="provider_vsechna">Všechna města</string>
+    <string name="provider_mesto_2">Město č. 2</string>
+    <string name="provider_neznama">Neznámá cesta</string>
+    <string name="provider_prazdne">Provider nevrátil žádný řádek</string>
+    <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez_mereni">%1$d: %2$s (bez měření)</string>
 </resources>

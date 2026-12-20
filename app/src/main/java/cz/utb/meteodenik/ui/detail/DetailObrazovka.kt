@@ -3,12 +3,15 @@ package cz.utb.meteodenik.ui.detail
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -22,7 +25,9 @@ import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.Mesto
 import cz.utb.meteodenik.model.StavPocasi
 import cz.utb.meteodenik.ui.mesta.Teplota
+import cz.utb.meteodenik.ui.VyberObrazkuProMesto
 import cz.utb.meteodenik.ui.popis
+import cz.utb.meteodenik.ui.provider.ProviderTestSekce
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -35,20 +40,42 @@ fun DetailObrazovka(
     viewModel: DetailViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
-    DetailObsah(stav = stav, onZpet = onZpet)
+    DetailObsah(
+        stav = stav,
+        onZpet = onZpet,
+        obrazekSekce = { mestoId -> ObrazekMestaSekce(mestoId) },
+        providerSekce = { ProviderTestSekce(modifier = Modifier.padding(top = 24.dp)) }
+    )
+}
+
+/** Lekce 10: obrázek města přes SAF, adresa v DataStore přes vlastní ViewModel (MestaViewModel neměním). */
+@Composable
+private fun ObrazekMestaSekce(
+    mestoId: Int,
+    obrazekVm: ObrazekMestaViewModel = hiltViewModel()
+) {
+    val adresa by remember(mestoId) { obrazekVm.adresa(mestoId) }
+        .collectAsStateWithLifecycle(initialValue = null)
+    VyberObrazkuProMesto(
+        ulozenaAdresa = adresa,
+        onVybrano = { uri -> obrazekVm.uloz(mestoId, uri.toString()) },
+        modifier = Modifier.padding(top = 16.dp)
+    )
 }
 
 @Composable
 private fun DetailObsah(
     stav: DetailUiState,
     onZpet: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    obrazekSekce: @Composable (mestoId: Int) -> Unit = {},  // sloty: náhledy se bez Hiltu obejdou
+    providerSekce: @Composable () -> Unit = {}                // cvičení 10.2
 ) {
     val mesto = stav.mesto
 
     Scaffold(modifier = modifier) { insety ->
         // Detail čte jen poslední měření z databáze – síť (a tedy načítání a chyby) řeší seznam.
-        Column(modifier = Modifier.padding(insety)) {
+        Column(modifier = Modifier.padding(insety).verticalScroll(rememberScrollState())) {
             Column(modifier = Modifier.padding(16.dp)) {
                 // Město s daným id nemusí existovat (např. bylo mezitím smazáno).
                 Text(
@@ -57,7 +84,9 @@ private fun DetailObsah(
                 )
                 if (mesto != null) {
                     PocasiBlok(pocasi = stav.pocasi, jednotka = stav.jednotka)
+                    obrazekSekce(mesto.id)
                 }
+                providerSekce()
                 Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                     Text(stringResource(R.string.zpet))
                 }
