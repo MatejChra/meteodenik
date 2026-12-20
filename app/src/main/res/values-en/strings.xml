@@ -86,4 +86,13 @@
     <string name="vyber_obrazek">Choose picture</string>
     <string name="obrazek_mesta">City picture</string>
     <string name="obrazek_chyba">The picture could not be loaded</string>
+
+    <!-- MestaProvider via ContentResolver (exercise 10.2) -->
+    <string name="provider_titulek">MestaProvider via ContentResolver</string>
+    <string name="provider_vsechna">All cities</string>
+    <string name="provider_mesto_2">City no. 2</string>
+    <string name="provider_neznama">Unknown path</string>
+    <string name="provider_prazdne">The provider returned no rows</string>
+    <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez_mereni">%1$d: %2$s (not measured)</string>
 </resources>

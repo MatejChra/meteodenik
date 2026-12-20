@@ -90,4 +90,13 @@
     <string name="vyber_obrazek">Vybrat obrázek</string>
     <string name="obrazek_mesta">Obrázek města</string>
     <string name="obrazek_chyba">Obrázek se nepodařilo načíst</string>
+
+    <!-- MestaProvider přes ContentResolver (cvičení 10.2) -->
+    <string name="provider_titulek">MestaProvider přes ContentResolver</string>
+    <string name="provider_vsechna">Všechna města</string>
+    <string name="provider_mesto_2">Město č. 2</string>
+    <string name="provider_neznama">Neznámá cesta</string>
+    <string name="provider_prazdne">Provider nevrátil žádný řádek</string>
+    <string name="provider_radek">%1$d: %2$s (%3$.1f °C)</string>
+    <string name="provider_radek_bez_mereni">%1$d: %2$s (bez měření)</string>
 </resources>

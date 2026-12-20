@@ -27,6 +27,7 @@ import cz.utb.meteodenik.model.StavPocasi
 import cz.utb.meteodenik.ui.mesta.Teplota
 import cz.utb.meteodenik.ui.VyberObrazkuProMesto
 import cz.utb.meteodenik.ui.popis
+import cz.utb.meteodenik.ui.provider.ProviderTestSekce
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -42,7 +43,8 @@ fun DetailObrazovka(
     DetailObsah(
         stav = stav,
         onZpet = onZpet,
-        obrazekSekce = { mestoId -> ObrazekMestaSekce(mestoId) }
+        obrazekSekce = { mestoId -> ObrazekMestaSekce(mestoId) },
+        providerSekce = { ProviderTestSekce(modifier = Modifier.padding(top = 24.dp)) }
     )
 }
 
@@ -66,7 +68,8 @@ private fun DetailObsah(
     stav: DetailUiState,
     onZpet: () -> Unit,
     modifier: Modifier = Modifier,
-    obrazekSekce: @Composable (mestoId: Int) -> Unit = {}   // slot: náhledy se bez Hiltu obejdou
+    obrazekSekce: @Composable (mestoId: Int) -> Unit = {},  // sloty: náhledy se bez Hiltu obejdou
+    providerSekce: @Composable () -> Unit = {}                // cvičení 10.2
 ) {
     val mesto = stav.mesto
 
@@ -83,6 +86,7 @@ private fun DetailObsah(
                     PocasiBlok(pocasi = stav.pocasi, jednotka = stav.jednotka)
                     obrazekSekce(mesto.id)
                 }
+                providerSekce()
                 Button(onClick = onZpet, modifier = Modifier.padding(top = 24.dp)) {
                     Text(stringResource(R.string.zpet))
                 }
